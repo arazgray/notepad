@@ -1,82 +1,102 @@
 <?php
-/**
- * Theme setup and frontend assets.
- *
- * @package Notepad
- */
 
-defined( 'ABSPATH' ) || exit;
+function status($author = false) {
+    global $wpdb;
+$now = gmdate("Y-m-d H:i:s",time());
 
-function notepad_setup() {
-	load_theme_textdomain( 'notepad', get_template_directory() . '/languages' );
-	add_theme_support( 'title-tag' );
-	add_theme_support( 'custom-logo' );
-	add_theme_support( 'automatic-feed-links' );
-	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'wp-block-styles' );
-	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'editor-styles' );
-	add_editor_style( 'editor.css' );
-	add_theme_support(
-		'html5',
-		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' )
-	);
-	register_nav_menus( array( 'primary' => __( 'Primary navigation', 'notepad' ) ) );
-	register_nav_menu( 'navigation', __( 'Legacy navigation', 'notepad' ) );
+    if ($author) $query = "SELECT post_content FROM $wpdb->posts WHERE post_author = '$author' AND post_status= 'publish' AND post_date < '$now'";
+        else $query = "SELECT post_content FROM $wpdb->posts WHERE post_status = 'publish' AND post_date < '$now'";
+
+$words = $wpdb->get_results($query);
+$oldcount=0;
+if ($words) {
+    foreach ($words as $word) {
+        $post = strip_tags($word->post_content);
+        $post = explode(' ', $post);
+        $count = count($post);
+        $totalcount = $count + $oldcount;
+        $oldcount = $totalcount;
+    }
+} else {
+    $totalcount=0;
 }
-add_action( 'after_setup_theme', 'notepad_setup' );
 
-function notepad_assets() {
-	$version = wp_get_theme( get_template() )->get( 'Version' );
-	wp_enqueue_style( 'notepad-core', get_template_directory_uri() . '/theme-core.css', array(), $version );
-	wp_enqueue_style( 'notepad', get_template_directory_uri() . '/style.css', array( 'notepad-core' ), $version );
-	if ( is_child_theme() ) {
-		wp_enqueue_style( 'notepad-child', get_stylesheet_uri(), array( 'notepad' ), wp_get_theme()->get( 'Version' ) );
-	}
-	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-		wp_enqueue_script( 'comment-reply' );
-	}
+
+
+    function numToPersian($input){
+		
+	  $en = array(",", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9");
+      $ar=array("٫", "۰", "۱", "٢", "۳", "٤", "٥", "٦", "۷", "۸", "۹");
+      $pn=array("٫", "۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹");
+        //English to Persian
+        $output = str_replace($en,$pn, $input);
+        //Arabic to Persian
+        $output = str_replace($ar,$pn, $output);
+
+        return $output;
+    }
+	
+	
+    function first_post_date($format = "Y") {
+         $ax_args = array(
+         'numberposts' => -1,
+         'post_status' => 'publish',
+         'order' => 'ASC'
+         );
+
+         $ax_get_all = get_posts($ax_args);
+         $ax_first_post = $ax_get_all[0];
+         $ax_first_post_date = $ax_first_post->post_date;
+         return date($format, strtotime($ax_first_post_date));
+    }
+    //return numToPersian(number_format($totalcount)) . " کلمه از سال " . numToPersian(first_post_date()) . ".";
+	return '۱۹ سال، ' . numToPersian(wp_count_posts('post')->publish) . ' نوشته، ' . numToPersian(number_format($totalcount)) . ' کلمه';
 }
-add_action( 'wp_enqueue_scripts', 'notepad_assets' );
 
-/**
- * Supply a description when the theme owns it. WordPress owns the title and site icon.
- */
-function notepad_description() {
-	if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) ||
-		defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' ) ) {
-		return;
-	}
 
-	$description = '';
-	if ( is_front_page() || is_home() ) {
-		$description = get_bloginfo( 'description' );
-	} elseif ( is_singular() ) {
-		$post = get_queried_object();
-		if ( $post instanceof WP_Post && 'publish' === $post->post_status && '' === $post->post_password ) {
-			$description = get_the_excerpt( $post );
-		}
-	} elseif ( is_category() || is_tag() || is_tax() ) {
-		$description = term_description();
-	}
 
-	$description = apply_filters( 'notepad_meta_description', wp_trim_words( strip_shortcodes( $description ), 28 ) );
-	if ( is_string( $description ) && '' !== trim( $description ) ) {
-		printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $description ) );
-	}
+
+
+
+
+add_action( 'widgets_init', 'sydeberz_register_sidebar' );
+function sydeberz_register_sidebar() {
+    register_sidebar(
+        array(
+            'name' => 'Sidebar',
+            'id' => 'sidebar',
+            'before_widget' => '<div class="item">',
+            'after_widget' => '</div>',
+            'before_title' => '<h3>',
+            'after_title' => '</h3>',
+        ));
 }
-add_action( 'wp_head', 'notepad_description', 5 );
 
-function notepad_widgets() {
-	register_sidebar(
-		array(
-			'name'          => __( 'Sidebar', 'notepad' ),
-			'id'            => 'sidebar',
-			'before_widget' => '<section id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h2>',
-			'after_title'   => '</h2>',
-		)
-	);
+function neoMenu() {
+    register_nav_menu('navigation',__( 'Navigation Menu' ));
 }
-add_action( 'widgets_init', 'notepad_widgets' );
+add_action( 'init', 'neoMenu' );
+
+
+  //Comments Template
+  function format_comment($comment, $args, $depth) {
+
+      $GLOBALS['comment'] = $comment; ?>
+
+      <div class="commentitem" <?php comment_class(); ?> id="li-comment-<?php comment_ID() ?>">
+
+          <span class="author" dir="auto">
+              <?php printf(__('%s'), get_comment_author()) ?>:
+          </span>
+
+          <div dir="auto">
+              <?php comment_text(); ?>
+              <?php if ($comment->comment_approved == '0') : ?>
+                  <i style="font-size:0.8em;color:#888;">دیدگاه شما در انتظار تایید است. لطفا به‌دل نگیرید. این کنترل برای جلوگیری از ربات‌های اسپمر قرار داده شده. یک‌بار که کامنت‌تون تایید شد دفعه‌های بعدی بدون نیاز به تایید می‌توانید کامنت بگذارید.</i><br>
+              <?php endif; ?>
+              <!--  <?php comment_reply_link(array_merge( $args, array('depth' => $depth, 'max_depth' => $args['max_depth']))) ?> -->
+          </div>
+
+      </div>
+
+  <?php } ?>
