@@ -20,11 +20,13 @@ Upload the theme ZIP under **Appearance → Themes → Add New → Upload Theme*
 
 Assign a menu to **Navigation Menu** and add widgets to **Sidebar**. The pen-desk artwork uses the theme’s bundled images. Choose a site logo to replace the portrait shown beside the notebook.
 
-Tested on WordPress 7.2 and PHP 8.5. Choose **English (United States)** or **فارسی** under **Settings → General → Site Language**. For another language, start with [`languages/notepad.pot`](languages/notepad.pot).
+Tested on WordPress 7.2 and PHP 8.5.
+
+**Appearance → Theme Settings → Theme Language** offers English, فارسی, Türkçe, Azerbaijani, and <bdi lang="azb" dir="rtl">آذربایجان تۆرکجه‌سی</bdi>. The setting controls public-facing labels and layout direction, not the dashboard, posts, or custom menu labels. Choose **Use WordPress Site Language** to follow WordPress instead.
 
 ## Demo
 
-On a test site, import one file under **Tools → Import → WordPress**: [English](demo/content-en.xml) or [فارسی](demo/content.xml). Both include sample posts, pages, categories, tags, a comment, and a menu. Set the matching **Site Language**, choose **Your latest posts** under **Settings → Reading**, and assign the imported menu to **Navigation Menu**.
+On a test site, import one file under **Tools → Import → WordPress**: [English](demo/content-en.xml) or [فارسی](demo/content.xml). Both include sample posts, pages, categories, tags, a comment, and a menu. Set the matching **Theme Language**, choose **Your latest posts** under **Settings → Reading**, and assign the imported menu to **Navigation Menu**.
 
 ## WordPress 7.2 changes
 

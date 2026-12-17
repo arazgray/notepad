@@ -1,5 +1,5 @@
 </article>
-<img src="<?php echo get_template_directory_uri(); ?>/assets/img/nazar-amulet.png" alt="Nazar Amulet" class="amulet">
+<img src="<?php echo get_template_directory_uri(); ?>/assets/img/nazar-amulet.png" alt="<?php esc_attr_e( 'Nazar amulet', 'notepad' ); ?>" class="amulet">
 </div>
 <?php
 $notes = new WP_Query( array(
@@ -47,7 +47,7 @@ if ( $underground ) :
         <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About the author', 'notepad' ); ?></a>
     </div>
     <div class="bio">
-        <img class="paperclip" src="<?php echo get_template_directory_uri(); ?>/assets/img/paperclip-cropped.png" alt="Paperclip">
+        <img class="paperclip" src="<?php echo get_template_directory_uri(); ?>/assets/img/paperclip-cropped.png" alt="">
         <?php
         $portrait = (int) get_theme_mod( 'custom_logo' );
         if ( $portrait ) :
