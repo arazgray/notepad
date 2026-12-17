@@ -1,42 +1,61 @@
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<?php wp_head(); ?>
+    <meta charset="<?php bloginfo( 'charset' ); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'notepad' ); ?></a>
-<header class="masthead">
-<div class="shell brand">
-	<div class="desk-decoration" aria-hidden="true">
-		<span class="polaroids"></span><span class="coffee"></span><span class="phone"></span><span class="leaf"></span>
-	</div>
-	<?php the_custom_logo(); ?>
-	<?php if ( is_home() && is_front_page() ) : ?>
-		<h1 class="site-name"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></h1>
-	<?php else : ?>
-		<p class="site-name"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></p>
-	<?php endif; ?>
-	<?php if ( get_bloginfo( 'description' ) ) : ?>
-		<p class="tagline" dir="auto"><?php bloginfo( 'description' ); ?></p>
-	<?php endif; ?>
-	<div class="header-search"><?php get_search_form(); ?></div>
-</div>
-<nav class="site-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'notepad' ); ?>">
-	<div class="shell">
-		<a class="nav-home" href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php echo is_front_page() ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'Home', 'notepad' ); ?></a>
-		<?php
-		wp_nav_menu(
-			array(
-				'theme_location' => has_nav_menu( 'primary' ) ? 'primary' : 'navigation',
-				'container'      => false,
-				'depth'          => 2,
-			)
-		);
-		?>
-		<a class="nav-extra" href="<?php echo esc_url( get_feed_link() ); ?>"><?php esc_html_e( 'RSS', 'notepad' ); ?></a>
-	</div>
-</nav>
-</header>
+
+
+
+<div class="container">
+    <header class="col-lg-12">
+        <form action="<?php echo esc_url( home_url() ); ?>" class="search">
+            <input type="text" placeholder=" جستجو " name="s" aria-label="<?php esc_attr_e( 'Search', 'notepad' ); ?>">
+        </form>
+        <a class="mobile-rss" href="<?php echo esc_url( get_feed_link() ); ?>"><?php esc_html_e( 'RSS feed', 'notepad' ); ?> </a>
+        <section class="intro">
+            <a href="<?php echo esc_url( home_url() ); ?>">
+                <h1 style="margin-bottom: 1.5rem;" class="glow"><?php bloginfo( 'name' ); ?></h1>
+                <p><?php bloginfo('description'); ?></p>
+            </a>
+        </section>
+        <section class="elements" style="width:390px;">
+            <a class="polarid" href="<?php echo esc_url( home_url( '/gallery/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/polarid.png' ) ); ?>" alt="<?php esc_attr_e( 'Photo gallery', 'notepad' ); ?>" style="margin-left: -90px"></a>
+            <a href="<?php echo esc_url( home_url( '/fall/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/leaf-rotated.png' ) ); ?>" alt="" class="logo"></a>
+            <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/iphone.png' ) ); ?>" alt="<?php esc_attr_e( 'Contact us', 'notepad' ); ?>" class="phone"></a>
+            <a href="<?php echo esc_url( get_feed_link() ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/coffee-cup.png' ) ); ?>" alt="<?php esc_attr_e( 'RSS feed', 'notepad' ); ?>" class="cup"></a>
+        </section>
+        <section style="
+            color: #502918;
+            font-size: 22px;
+            margin: -10px 0 -20px;
+        ">ᛁ ᚨᚱᚨᛉ ᚹᚱᚩᛏᛖ ᛏᚻᛁᛋ ᚱᚢᚾᛁᚳ ᛒᛚᚩᚷ <a style="font-family: serif;
+    color: currentcolor;
+    vertical-align: super;
+    font-size: 15px;
+    font-weight: bolder;" target="_blank" href="https://en.wikipedia.org/wiki/Einang_stone">(?)</a></section>
+<span style="z-index: 1000;position: relative;font-family: serif;font-size: 12px;color: #e1dbba;text-shadow: 0 0 8px #000;bottom: 0;margin: 20px 0 -22px 0;display: block;">SINCE 2006</span>
+    </header>
+    <div class="col-lg-9 col-md-8 col-sm-12 content">
+        <ul class="tabs">
+            <li class="<?php echo is_home() || is_single() ? "active":"";  ?>"><a href="<?php echo esc_url( home_url() ); ?>"><?php esc_html_e( 'Blog', 'notepad' ); ?></a></li>
+            <?php
+            $locations = get_nav_menu_locations();
+            $items = isset( $locations['navigation'] ) ? wp_get_nav_menu_items( $locations['navigation'] ) : array();
+            foreach ( $items ?: array() as $item ) {
+                $current = is_singular() && (int) $item->object_id === get_queried_object_id();
+                printf(
+                    '<li%s><a href="%s">%s</a></li>',
+                    $current ? ' class="active"' : '',
+                    esc_url( $item->url ),
+                    esc_html( $item->title )
+                );
+            }
+            ?>
+        </ul>
+        <div class="backbone">
+            <div class="spring"></div>
+            <article>

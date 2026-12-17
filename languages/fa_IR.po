@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T21:40:54+00:00\n"
-"Project-Id-Version: Notepad 2.0.0\n"
+"POT-Creation-Date: 2026-12-17T04:26:55+00:00\n"
+"Project-Id-Version: Notepad 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/notepad\n"
 "X-Domain: notepad\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:7
-msgid "A journal that looks like a spiral notebook on a wooden desk, down to its paper tabs and coffee cup."
+msgid "The original Notepad classic WordPress theme."
 msgstr ""
 
 #. Author of the theme
@@ -39,63 +39,134 @@ msgstr ""
 msgid "https://arazgray.com/"
 msgstr ""
 
-#: comments.php:12
-#: comments.php:14
-msgid "Comments"
-msgstr "دیدگاه‌ها"
+#: attachment.php:9
+#: index.php:8
+#: page.php:8
+#: single.php:8
+msgid "Edit"
+msgstr "ویرایش"
 
-#: entry.php:11
-msgid "Untitled"
-msgstr "بدون عنوان"
+#: attachment.php:12
+#: index.php:21
+#: page.php:16
+#: single.php:30
+msgid "404 — Page not found."
+msgstr "خطا ۴۰۴"
 
-#: entry.php:35
-msgid "Continue reading"
-msgstr "ادامهٔ مطلب"
+#: attachment.php:13
+#: index.php:22
+#: page.php:17
+#: single.php:31
+msgid "The content you’re looking for is missing."
+msgstr "محتوایی که بدنبال آن هستید پاک‌شده یا وجود ندارد."
 
-#: footer.php:5
-#: sidebar.php:7
-msgid "RSS feed"
-msgstr "خوراک RSS"
+#: comments.php:22
+msgid "Submit Comment"
+msgstr "ثبت دیدگاه"
 
-#: functions.php:24
-#: header.php:27
-msgid "Primary navigation"
-msgstr "فهرست اصلی"
+#: comments.php:28
+msgid "What do you think about this?"
+msgstr "نظر شما دربارهٔ این نوشته چیست؟"
 
-#: functions.php:25
-msgid "Legacy navigation"
-msgstr "فهرست نسخهٔ پیشین"
+#: comments.php:34
+msgid "Your Name"
+msgstr "نام شما"
 
-#: functions.php:73
+#: comments.php:40
+msgid "Your Email"
+msgstr "ایمیل شما"
+
+#: footer.php:16
+msgid "Minimal notes"
+msgstr "مینیمال"
+
+#: footer.php:31
+msgid "Underground"
+msgstr "زیرزمین"
+
+#: footer.php:57
+msgid "Portrait"
+msgstr "تصویر نویسنده"
+
+#: footer.php:62
+msgid "What do I write about?"
+msgstr "از چی می‌نویسم؟"
+
+#: footer.php:71
+msgid "Terms of use"
+msgstr "شرایط استفاده"
+
+#: footer.php:72
+msgid "Privacy"
+msgstr "حریم خصوصی"
+
+#: footer.php:73
+msgid "Links"
+msgstr "پیوندها"
+
+#: functions.php:10
+msgid "Navigation Menu"
+msgstr "فهرست پیمایش"
+
+#: functions.php:68
 #: sidebar.php:1
 msgid "Sidebar"
 msgstr "نوار کناری"
 
-#: header.php:10
-msgid "Skip to content"
-msgstr "رفتن به محتوا"
-
-#: header.php:29
-msgid "Home"
-msgstr "خانه"
-
-#: header.php:39
-msgid "RSS"
-msgstr "خوراک"
-
-#. translators: %s: The visitor's search term.
-#: index.php:14
+#: functions.php:103
 #, php-format
-msgid "Search results for: %s"
-msgstr "نتایج جست‌وجوی: %s"
+msgid "%1$s years, %2$s posts, %3$s words"
+msgstr "%1$s سال، %2$s نوشته، %3$s کلمه"
 
-#: index.php:35
-msgid "Page not found"
-msgstr "صفحه پیدا نشد"
+#: header.php:16
+msgid "Search"
+msgstr "جستجو"
 
-#: index.php:37
-msgid "Nothing found. Try searching for something else."
-msgstr "چیزی پیدا نشد. عبارت دیگری را جست‌وجو کنید."
+#: header.php:18
+#: header.php:29
+#: sidebar.php:7
+msgid "RSS feed"
+msgstr "خوراک RSS"
+
+#: header.php:26
+msgid "Photo gallery"
+msgstr "نگارخانه"
+
+#: header.php:28
+msgid "Contact us"
+msgstr "تماس با ما"
+
+#: header.php:44
+msgid "Blog"
+msgstr "وبلاگ"
+
+#: index.php:9
+#: page.php:9
+#: single.php:9
+msgid "Continue reading"
+msgstr "ادامه‌ش را بخوانید."
+
+#: index.php:14
+#: single.php:14
+msgid "Comments"
+msgstr "دیدگاه‌ها"
+
+#: index.php:14
+#: single.php:14
+msgid "One comment"
+msgstr "یک دیدگاه"
+
+#: index.php:18
+msgid "Newer posts"
+msgstr "نوشته‌های تازه‌تر"
+
+#: index.php:18
+msgid "Older posts"
+msgstr "نوشته‌های کهنه‌تر"
+
+#: page.php:11
+msgid "Last updated:"
+msgstr "آخرین بروزرسانی:"
 
 #: sidebar.php:5
 msgid "About"
