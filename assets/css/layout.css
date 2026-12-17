@@ -6,6 +6,7 @@ html[dir="rtl"] .notepad-desk > :is(header, .content, aside) { direction: rtl; }
 .notepad-desk aside .sidebar .item { direction: inherit; text-align: start; }
 .notepad-desk .leave-comment .textarea { direction: revert; }
 .notepad-desk header .search input { direction: inherit; }
+.notepad-desk header .elements { direction: ltr; }
 .notepad-desk .desk-year { text-transform: uppercase; }
 .content .tabs { direction: inherit; text-align: start; margin-inline: 0 40px; }
 .content .tabs li, .navigation a { margin-inline: 0 5px; }
