@@ -1,0 +1,212 @@
+# Translations for notepad.
+# Distributed under the same license as notepad.
+msgid ""
+msgstr ""
+"Project-Id-Version: notepad VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-17 00:00+0000\n"
+"PO-Revision-Date: 2026-12-17 00:00+0000\n"
+"Last-Translator: Theme contributors\n"
+"Language: azb\n"
+"Language-Team: azb <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#. Author of the theme
+#: footer.php:64 style.css:4
+msgid "Araz Gray"
+msgstr "آراز گری"
+
+#: attachment.php:7
+msgid "Back to gallery"
+msgstr "قالرئیه قایؽت"
+
+#: attachment.php:9 index.php:8 page.php:8 single.php:8
+msgid "Edit"
+msgstr "دۆزنله"
+
+#: attachment.php:12 index.php:21 page.php:16 single.php:30
+msgid "404 — Page not found."
+msgstr "۴۰۴ — صفحه تاپؽلمادؽ."
+
+#: attachment.php:13 index.php:22 page.php:17 single.php:31
+msgid "The content you’re looking for is missing."
+msgstr "آختاردؽغؽنؽز یازؽ تاپؽلمادؽ."
+
+#: comments.php:22
+msgid "Submit Comment"
+msgstr "یوْرومو گؤندر"
+
+#: comments.php:28
+msgid "What do you think about this?"
+msgstr "بۇنون حاقّؽندا نه دۆشۆنۆرسونوز؟"
+
+#: comments.php:34
+msgid "Your Name"
+msgstr "آدؽنؽز"
+
+#: comments.php:40
+msgid "Your Email"
+msgstr "ائیمئیل آدرئسینیز"
+
+#: footer.php:2
+msgid "Nazar amulet"
+msgstr "گؤز مۇنجوغو"
+
+#: footer.php:16
+msgid "Minimal notes"
+msgstr "قؽسا قئیدلر"
+
+#: footer.php:31
+msgid "Underground"
+msgstr "یئر‌آلتؽ"
+
+#: footer.php:47
+msgid "About the author"
+msgstr "یازار حاقّؽندا"
+
+#: footer.php:57
+msgid "Portrait"
+msgstr "پوْرتره"
+
+#. translators: %1$s: Author name and profile link, %2$s: Link to the author's now page, %3$s:
+#. Link to the author's manifesto.
+#: footer.php:61
+msgid ""
+"I’m %1$s. I make software and design things. I read, write, translate, and travel. I %2$s "
+"%3$s in Tabriz."
+msgstr ""
+"من %1$s. یازؽلؽم یازؽرام و طراحؽ ائدیرم. اوْخویورام، یازؽرام، ترجۆمه ائدیرم و گزیرم. %2$s "
+"تبریزده %3$s."
+
+#: footer.php:65
+msgid "currently"
+msgstr "ایندی"
+
+#: footer.php:66
+msgid "live"
+msgstr "یاشایؽرام"
+
+#: footer.php:71
+msgid "What do I write about?"
+msgstr "نه‌دن یازؽرام؟"
+
+#. translators: %s: The copyright year range.
+#: footer.php:80
+#, python-format
+msgid "Copyright © Creative Commons %s"
+msgstr "مۆلّیف حوقوقو © Creative Commons %s"
+
+#: footer.php:83
+msgid "Terms of use"
+msgstr "ایشلتمه شرط‌لری"
+
+#: footer.php:84
+msgid "Privacy"
+msgstr "گیزلی‌لیک"
+
+#: footer.php:85
+msgid "Links"
+msgstr "باغلانتؽلار"
+
+#: functions.php:13
+msgid "Navigation Menu"
+msgstr "گئچید منوسو"
+
+#: functions.php:67 sidebar.php:1
+msgid "Sidebar"
+msgstr "یان بؤلمه"
+
+#. translators: 1: Years since the blog started, 2: Post count, 3: Word count.
+#: functions.php:106
+msgid "%1$s years, %2$s posts, %3$s words"
+msgstr "%1$s ایل، %2$s یازؽ، %3$s سؤز"
+
+#: functions.php:128
+msgid "Your comment is awaiting moderation"
+msgstr "یوْرومونوز یوْخلانماغؽ گؤزله‌ییر"
+
+#: functions/theme-language.php:35
+msgid "Select a valid theme language."
+msgstr "تئم اۆچون دۆزگون بیر دیل سئچین."
+
+#: functions/theme-language.php:43
+msgid "Theme Settings"
+msgstr "تئم آیارلارؽ"
+
+#: functions/theme-language.php:81
+msgid "Theme Language"
+msgstr "تئمین دیلی"
+
+#: functions/theme-language.php:84
+msgid "Use WordPress Site Language"
+msgstr "وردپرئس سایتینین دیلینی ایشلت"
+
+#: functions/theme-language.php:89
+msgid ""
+"Changes the public theme interface and text direction. The dashboard and your content are "
+"not changed."
+msgstr "سایتین گؤرۆنن اۆزۆنۆ و یازؽ یؤنۆنۆ دییشیر. ایداره بؤلمه‌سی و یازؽلارؽنؽز دییشمیر."
+
+#: header.php:16
+msgid "Search"
+msgstr "آختار"
+
+#: header.php:18 header.php:29 sidebar.php:7
+msgid "RSS feed"
+msgstr "RSS آخؽنؽ"
+
+#: header.php:26
+msgid "Photo gallery"
+msgstr "شکیل قالرئیه‌سی"
+
+#: header.php:28
+msgid "Contact us"
+msgstr "بیزیم‌له باغلانؽن"
+
+#: header.php:40
+msgid "Since 2006"
+msgstr "۲۰۰۶-دان بری"
+
+#: header.php:44
+msgid "Blog"
+msgstr "وبلاگ"
+
+#: index.php:9 page.php:9 single.php:9
+msgid "Continue reading"
+msgstr "اوْخوماغا داوام ائت"
+
+#: index.php:14 single.php:14
+msgid "Comments"
+msgstr "یوْروملار"
+
+#: index.php:14 single.php:14
+msgid "One comment"
+msgstr "بیر یوْروم"
+
+#: index.php:18
+msgid "Newer posts"
+msgstr "داها یئنی یازؽلار"
+
+#: index.php:18
+msgid "Older posts"
+msgstr "داها کؤهنه یازؽلار"
+
+#: page.php:11
+msgid "Last updated:"
+msgstr "سوْن یئنیلنمه:"
+
+#: page.php:13
+msgid "Tags:"
+msgstr "نیشانلار:"
+
+#: sidebar.php:5
+msgid "About"
+msgstr "حاقّؽندا"
+
+#: sidebar.php:10
+msgid "Archives"
+msgstr "آرشیو"

@@ -8,10 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-17T06:37:14+00:00\n"
+"POT-Creation-Date: 2026-12-17 00:00+0000\n"
 "Project-Id-Version: Notepad 2.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/notepad\n"
-"X-Domain: notepad\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
@@ -81,6 +80,10 @@ msgstr ""
 msgid "Your Email"
 msgstr ""
 
+#: footer.php:2
+msgid "Nazar amulet"
+msgstr ""
+
 #: footer.php:16
 msgid "Minimal notes"
 msgstr ""
@@ -133,23 +136,43 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
-#: functions.php:10
+#: functions.php:13
 msgid "Navigation Menu"
 msgstr ""
 
-#: functions.php:64
+#: functions.php:67
 #: sidebar.php:1
 msgid "Sidebar"
 msgstr ""
 
 #. translators: 1: Years since the blog started, 2: Post count, 3: Word count.
-#: functions.php:103
+#: functions.php:106
 #, php-format
 msgid "%1$s years, %2$s posts, %3$s words"
 msgstr ""
 
-#: functions.php:125
+#: functions.php:128
 msgid "Your comment is awaiting moderation"
+msgstr ""
+
+#: functions/theme-language.php:35
+msgid "Select a valid theme language."
+msgstr ""
+
+#: functions/theme-language.php:43
+msgid "Theme Settings"
+msgstr ""
+
+#: functions/theme-language.php:81
+msgid "Theme Language"
+msgstr ""
+
+#: functions/theme-language.php:84
+msgid "Use WordPress Site Language"
+msgstr ""
+
+#: functions/theme-language.php:89
+msgid "Changes the public theme interface and text direction. The dashboard and your content are not changed."
 msgstr ""
 
 #: header.php:16

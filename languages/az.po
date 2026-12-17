@@ -1,0 +1,214 @@
+# Translations for notepad.
+# Distributed under the same license as notepad.
+msgid ""
+msgstr ""
+"Project-Id-Version: notepad VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-17 00:00+0000\n"
+"PO-Revision-Date: 2026-12-17 00:00+0000\n"
+"Last-Translator: Theme contributors\n"
+"Language: az\n"
+"Language-Team: az <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#. Author of the theme
+#: footer.php:64 style.css:4
+msgid "Araz Gray"
+msgstr "Araz Gray"
+
+#: attachment.php:7
+msgid "Back to gallery"
+msgstr "Qalereyaya qayıt"
+
+#: attachment.php:9 index.php:8 page.php:8 single.php:8
+msgid "Edit"
+msgstr "Redaktə et"
+
+#: attachment.php:12 index.php:21 page.php:16 single.php:30
+msgid "404 — Page not found."
+msgstr "404 — Səhifə tapılmadı."
+
+#: attachment.php:13 index.php:22 page.php:17 single.php:31
+msgid "The content you’re looking for is missing."
+msgstr "Axtardığınız məzmun tapılmadı."
+
+#: comments.php:22
+msgid "Submit Comment"
+msgstr "Şərhi göndər"
+
+#: comments.php:28
+msgid "What do you think about this?"
+msgstr "Bu barədə nə düşünürsünüz?"
+
+#: comments.php:34
+msgid "Your Name"
+msgstr "Adınız"
+
+#: comments.php:40
+msgid "Your Email"
+msgstr "E-poçt ünvanınız"
+
+#: footer.php:2
+msgid "Nazar amulet"
+msgstr "Göz muncuğu"
+
+#: footer.php:16
+msgid "Minimal notes"
+msgstr "Qısa qeydlər"
+
+#: footer.php:31
+msgid "Underground"
+msgstr "Yeraltı"
+
+#: footer.php:47
+msgid "About the author"
+msgstr "Yazar haqqında"
+
+#: footer.php:57
+msgid "Portrait"
+msgstr "Portret"
+
+#. translators: %1$s: Author name and profile link, %2$s: Link to the author's now page, %3$s:
+#. Link to the author's manifesto.
+#: footer.php:61
+msgid ""
+"I’m %1$s. I make software and design things. I read, write, translate, and travel. I %2$s "
+"%3$s in Tabriz."
+msgstr ""
+"Mən %1$s. Proqram yazır və dizayn edirəm. Oxuyur, yazır, tərcümə edir və gəzirəm. %2$s "
+"Təbrizdə %3$s."
+
+#: footer.php:65
+msgid "currently"
+msgstr "hazırda"
+
+#: footer.php:66
+msgid "live"
+msgstr "yaşayıram"
+
+#: footer.php:71
+msgid "What do I write about?"
+msgstr "Nədən yazıram?"
+
+#. translators: %s: The copyright year range.
+#: footer.php:80
+#, python-format
+msgid "Copyright © Creative Commons %s"
+msgstr "Müəllif hüquqları © Creative Commons %s"
+
+#: footer.php:83
+msgid "Terms of use"
+msgstr "İstifadə şərtləri"
+
+#: footer.php:84
+msgid "Privacy"
+msgstr "Məxfilik"
+
+#: footer.php:85
+msgid "Links"
+msgstr "Keçidlər"
+
+#: functions.php:13
+msgid "Navigation Menu"
+msgstr "Naviqasiya menyusu"
+
+#: functions.php:67 sidebar.php:1
+msgid "Sidebar"
+msgstr "Yan panel"
+
+#. translators: 1: Years since the blog started, 2: Post count, 3: Word count.
+#: functions.php:106
+msgid "%1$s years, %2$s posts, %3$s words"
+msgstr "%1$s il, %2$s yazı, %3$s söz"
+
+#: functions.php:128
+msgid "Your comment is awaiting moderation"
+msgstr "Şərhiniz təsdiq gözləyir"
+
+#: functions/theme-language.php:35
+msgid "Select a valid theme language."
+msgstr "Mövzu üçün düzgün dil seçin."
+
+#: functions/theme-language.php:43
+msgid "Theme Settings"
+msgstr "Mövzu ayarları"
+
+#: functions/theme-language.php:81
+msgid "Theme Language"
+msgstr "Mövzunun dili"
+
+#: functions/theme-language.php:84
+msgid "Use WordPress Site Language"
+msgstr "WordPress sayt dilini istifadə et"
+
+#: functions/theme-language.php:89
+msgid ""
+"Changes the public theme interface and text direction. The dashboard and your content are "
+"not changed."
+msgstr ""
+"Saytın ziyarətçilərə görünən interfeysini və yazı istiqamətini dəyişir. İdarəetmə paneli və"
+" məzmununuz dəyişmir."
+
+#: header.php:16
+msgid "Search"
+msgstr "Axtar"
+
+#: header.php:18 header.php:29 sidebar.php:7
+msgid "RSS feed"
+msgstr "RSS lenti"
+
+#: header.php:26
+msgid "Photo gallery"
+msgstr "Fotoqalereya"
+
+#: header.php:28
+msgid "Contact us"
+msgstr "Bizimlə əlaqə saxlayın"
+
+#: header.php:40
+msgid "Since 2006"
+msgstr "2006-cı ildən bəri"
+
+#: header.php:44
+msgid "Blog"
+msgstr "Bloq"
+
+#: index.php:9 page.php:9 single.php:9
+msgid "Continue reading"
+msgstr "Oxumağa davam et"
+
+#: index.php:14 single.php:14
+msgid "Comments"
+msgstr "Şərhlər"
+
+#: index.php:14 single.php:14
+msgid "One comment"
+msgstr "Bir şərh"
+
+#: index.php:18
+msgid "Newer posts"
+msgstr "Daha yeni yazılar"
+
+#: index.php:18
+msgid "Older posts"
+msgstr "Daha köhnə yazılar"
+
+#: page.php:11
+msgid "Last updated:"
+msgstr "Son yenilənmə:"
+
+#: page.php:13
+msgid "Tags:"
+msgstr "Teqlər:"
+
+#: sidebar.php:5
+msgid "About"
+msgstr "Haqqında"
+
+#: sidebar.php:10
+msgid "Archives"
+msgstr "Arxiv"
