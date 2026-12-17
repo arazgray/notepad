@@ -44,7 +44,7 @@ if ( $underground ) :
     box-shadow: 0 0 10px 1px #000;
     font-family: monospace;
     border-radius: 10px 10px 0 0;">
-        <a target="_blank" href="https://en.arazgholami.com">English Blog <small style="color: gray; font-size: 10px;">(80% Translated)</small></a>
+        <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About the author', 'notepad' ); ?></a>
     </div>
     <div class="bio">
         <img class="paperclip" src="<?php echo get_template_directory_uri(); ?>/assets/img/paperclip-cropped.png" alt="Paperclip">
@@ -56,7 +56,16 @@ if ( $underground ) :
         <?php elseif ( is_file( get_theme_file_path( 'assets/img/avatar.jpg' ) ) ) : ?>
             <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><img class="avatar" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/avatar.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Portrait', 'notepad' ); ?>"></a>
         <?php endif; ?>
-        <p style="padding-left:42px;"><a href="<?php echo esc_url( home_url() ); ?>/about">آراز غلامی</a> هستم. نرم‌افزار می‌سازم. طراحی می‌کنم. می‌خونم، می‌نویسم و ترجمه می‌کنم. سفر می‌کنم و کشف می‌کنم. <a href="https://arazgholami.com/now" target="_blank">در حال حاضر</a> در تبریز <a href="https://arazgholami.com/manifest/">زندگی</a> می‌کنم.</p></div>
+        <p><?php
+        /* translators: %1$s: Author name and profile link, %2$s: Link to the author's now page, %3$s: Link to the author's manifesto. */
+        $bio = esc_html__( 'I’m %1$s. I make software and design things. I read, write, translate, and travel. I %2$s %3$s in Tabriz.', 'notepad' );
+        printf(
+            $bio,
+            '<a href="' . esc_url( home_url( '/about/' ) ) . '">' . esc_html__( 'Araz Gray', 'notepad' ) . '</a>',
+            '<a href="https://arazgholami.com/now">' . esc_html__( 'currently', 'notepad' ) . '</a>',
+            '<a href="https://arazgholami.com/manifest/">' . esc_html__( 'live', 'notepad' ) . '</a>'
+        );
+        ?></p></div>
     <div class="sidebar">
         <div class="item">
             <h3><?php esc_html_e( 'What do I write about?', 'notepad' ); ?></h3>
@@ -66,7 +75,10 @@ if ( $underground ) :
     </div>
     <div class="sidebar copyright clearfix">
         <strong><?php echo esc_html( notepad_statistics() ); ?></strong><br>
-        کپی‌رایت &copy; کریتیو کامنز ۲۰۰۶ ~ ۲۰۲۵
+        <?php
+        /* translators: %s: The copyright year range. */
+        printf( esc_html__( 'Copyright © Creative Commons %s', 'notepad' ), esc_html( notepad_digits( '2006–2025' ) ) );
+        ?>
 <ul class="legals">
             <li><a href="<?php echo esc_url( home_url( '/terms-of-services/' ) ); ?>"><?php esc_html_e( 'Terms of use', 'notepad' ); ?></a></li>
             <li><a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy', 'notepad' ); ?></a></li>

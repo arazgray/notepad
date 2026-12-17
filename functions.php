@@ -21,14 +21,10 @@ function notepad_assets() {
     wp_enqueue_style( 'notepad-bootstrap', $uri . 'assets/css/vendor/bootstrap.css', $dependencies, $version );
     $dependencies = array( 'notepad-bootstrap' );
     wp_enqueue_style( 'notepad', $uri . 'style.css', $dependencies, $version );
-    // Keep the springs on the left and the sidebar on the right in either language.
-    wp_add_inline_style( 'notepad', 'body>.container{direction:ltr}' );
-    if ( ! is_rtl() ) {
-        wp_add_inline_style( 'notepad', '.content,aside,aside .sidebar .item,header .search input,.leave-comment .textarea{direction:ltr;text-align:left}' );
-    }
+    wp_enqueue_style( 'notepad-layout', $uri . 'assets/css/layout.css', array( 'notepad' ), $version );
 
     if ( is_child_theme() ) {
-        wp_enqueue_style( 'notepad-child', get_stylesheet_uri(), array( 'notepad' ), wp_get_theme()->get( 'Version' ) );
+        wp_enqueue_style( 'notepad-child', get_stylesheet_uri(), array( 'notepad-layout' ), wp_get_theme()->get( 'Version' ) );
     }
     if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
         wp_enqueue_script( 'comment-reply' );
@@ -83,6 +79,11 @@ function notepad_digits( $text ) {
     ) ) : (string) $text;
 }
 
+function notepad_post_date( $modified = false ) {
+    $format = is_rtl() ? 'l، j F Y' : 'l, j F Y';
+    return notepad_digits( $modified ? get_the_modified_date( $format ) : get_the_date( $format ) );
+}
+
 function notepad_statistics() {
     $count = get_transient( 'notepad_word_count' );
     if ( false === $count ) {
@@ -99,8 +100,9 @@ function notepad_statistics() {
         set_transient( 'notepad_word_count', $count, DAY_IN_SECONDS );
     }
     /* translators: 1: Years since the blog started, 2: Post count, 3: Word count. */
+    $format = __( '%1$s years, %2$s posts, %3$s words', 'notepad' );
     return sprintf(
-        __( '%1$s years, %2$s posts, %3$s words', 'notepad' ),
+        $format,
         notepad_digits( (int) wp_date( 'Y' ) - 2006 ),
         notepad_digits( number_format_i18n( wp_count_posts()->publish ) ),
         notepad_digits( number_format_i18n( $count ) )
@@ -120,7 +122,7 @@ function notepad_comment( $comment, $args, $depth ) {
         <div dir="auto">
             <?php comment_text( $comment ); ?>
             <?php if ( '0' === $comment->comment_approved ) : ?>
-                <i><?php esc_html_e( 'Your comment is awaiting moderation', 'rebellion' ); ?></i>
+                <i><?php esc_html_e( 'Your comment is awaiting moderation', 'notepad' ); ?></i>
             <?php endif; ?>
             <?php comment_reply_link( array_merge( $args, array( 'depth' => $depth, 'max_depth' => $args['max_depth'] ) ), $comment ); ?>
         </div>

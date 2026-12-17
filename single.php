@@ -8,7 +8,7 @@
 <small class="date" style="position: absolute;top: 50px;left: 100px;"><?php edit_post_link( __( 'Edit', 'notepad' ) ); ?></small>
         <?php the_content(__( 'Continue reading', 'notepad' )); ?>
         <div style="display:block; margin: 12px 0 15px; font-size:0.9em;" class="date">
-            <section><?php the_author(); ?> <br> <?= notepad_digits(get_the_time('l، j F Y')); ?></section>
+            <section><?php the_author(); ?><br><?php echo esc_html( notepad_post_date() ); ?></section>
         </div>
         <div class="tags">
             <?php the_tags('',' '); ?> | <a href="<?php the_permalink() ?>"><?= notepad_digits(get_comments_number_text( __( 'Comments', 'notepad' ), __( 'One comment', 'notepad' ))); ?></a>
@@ -22,8 +22,8 @@
     <?php endwhile; ?>
     <div class="navigation clearfix">
         <?php
-            previous_post_link('%link', '&rarr; %title');
-            next_post_link('%link', ' %title &larr;');
+            previous_post_link( '%link', is_rtl() ? '&rarr; %title' : '&larr; %title' );
+            next_post_link( '%link', is_rtl() ? '%title &larr;' : '%title &rarr;' );
         ?>
     </div>
 <?php else : ?>
