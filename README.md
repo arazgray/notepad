@@ -2,9 +2,9 @@
 
 The original wooden desk, spring binding, paper tabs, and sidebar.
 
-![Original Notepad screenshot](screenshot.png)
+![Notepad running on WordPress 7.2](docs/restored.png)
 
-[See the restored theme running on WordPress 7.2](docs/restored.png)
+[Original screenshot](docs/original-screenshot.png)
 
 ## Install
 
