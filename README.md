@@ -28,12 +28,25 @@ On a test site, import one file under **Tools → Import → WordPress**: [Engli
 
 ## WordPress 7.2 changes
 
+### Compatibility and original design
+
+- Published the classic theme from the original local source.
 - Restored the desk artwork and the original portrait. WordPress's Site Logo can override the bundled portrait.
 - Removed the old advertising and tracking code and the dependency on unavailable image URLs.
-- The footer caches its word count and clears it when posts are saved or deleted. Persian mode uses Persian digits for the blog statistics.
-- Registered the navigation menu and sidebar with WordPress and switched to core comment forms and replies.
+- The footer caches its word count and clears it when posts are saved or deleted.
+- Registered the navigation menu and sidebar with WordPress. Added document titles, site icons, feeds, descriptions, and core comment forms and replies.
 
-[Restoration PR #1](https://github.com/arazgray/notepad/pull/1)
+### English and Persian
+
+- Localized search, the author bio, dates, copyright, and navigation arrows. Persian mode uses Persian digits for the blog statistics.
+- The tabs and page links read in the site’s direction. The spring and portrait stay in place as parts of the desk artwork; the sidebar sits below the notebook on phones.
+
+### Screenshots and packaging
+
+- Added English and Persian demo imports and fresh captures on WordPress 7.2 and PHP 8.5. The original screenshot is kept in `docs/`.
+- Added version and requirement headers, Araz Gray’s author details, and the `notepad/` folder in the installable ZIP.
+
+[Restoration #1](https://github.com/arazgray/notepad/pull/1) · [Bilingual demos #2](https://github.com/arazgray/notepad/pull/2)
 
 ## Notes
 

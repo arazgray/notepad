@@ -4,7 +4,7 @@
         <a class="title" href="<?php the_permalink() ?>">
             <h2 dir="auto"><?php the_title(); ?></h2>
         </a>
-        <a class="backLink" href="<?php echo esc_url( home_url( '/gallery/' ) ); ?>">برگشت &larr;</a>
+        <a class="backLink" href="<?php echo esc_url( home_url( '/gallery/' ) ); ?>"><?php esc_html_e( 'Back to gallery', 'notepad' ); ?></a>
         <?php echo wp_get_attachment_image( get_the_ID(), 'large' ); the_content(''); ?><br>
         <?php edit_post_link( __( 'Edit', 'notepad' ) ); ?>
     <?php endwhile; ?>

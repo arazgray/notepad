@@ -1,0 +1,27 @@
+/* The spring and portrait are parts of the desk artwork, not inline content. */
+.notepad-desk { direction: ltr; }
+html:dir(ltr) .notepad-desk > :is(header, .content, aside) { direction: ltr; }
+html[dir="rtl"] .notepad-desk > :is(header, .content, aside) { direction: rtl; }
+.notepad-desk :is(.content, aside, header .search input, .leave-comment .textarea) { text-align: start; }
+.notepad-desk aside .sidebar .item { direction: inherit; text-align: start; }
+.notepad-desk .leave-comment .textarea { direction: revert; }
+.notepad-desk header .search input { direction: inherit; }
+.notepad-desk .desk-year { text-transform: uppercase; }
+.content .tabs { direction: inherit; text-align: start; margin-inline: 0 40px; }
+.content .tabs li, .navigation a { margin-inline: 0 5px; }
+.content .backbone article :is(ol, ul) { padding-inline: 20px 0; }
+.content .backbone article :is(pre, .wp-block-table) { overflow-x: auto; }
+.content .backbone article a { overflow-wrap: anywhere; }
+aside .bio p { padding-inline: 20px; }
+.underground { background-image: url("../img/paper-black.png"); }
+
+@media (min-width: 993px) {
+    html[dir="rtl"] .content .backbone article > .navigation:not(.comments-pagination) {
+        right: auto;
+        left: 60px;
+    }
+}
+
+@media (max-width: 991px) {
+    .notepad-desk > aside { margin-block-start: 46px; }
+}

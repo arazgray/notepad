@@ -8,9 +8,9 @@
         <small class="date" style="position: absolute;top: 50px;left: 100px;"><?php edit_post_link( __( 'Edit', 'notepad' ) ); ?></small>
         <?php the_content(__( 'Continue reading', 'notepad' )); ?>
         <br><small>
-            <?php esc_html_e( 'Last updated:', 'notepad' ); ?> <?= notepad_digits(get_the_modified_time('l، j F Y')); ?>
+            <?php esc_html_e( 'Last updated:', 'notepad' ); ?> <?php echo esc_html( notepad_post_date( true ) ); ?>
         </small>
-        <div class="tags"><?php the_tags('برچسب‌ها: ',' '); ?></div><br>
+        <?php the_tags( '<div class="tags">' . esc_html__( 'Tags:', 'notepad' ) . ' ', ' ', '</div>' ); ?><br>
     <?php endwhile; ?>
 <?php else : ?>
     <h2><?php esc_html_e( '404 — Page not found.', 'notepad' ); ?></h2>

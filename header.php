@@ -10,10 +10,10 @@
 
 
 
-<div class="container">
+<div class="container notepad-desk">
     <header class="col-lg-12">
-        <form action="<?php echo esc_url( home_url() ); ?>" class="search">
-            <input type="text" placeholder=" جستجو " name="s" aria-label="<?php esc_attr_e( 'Search', 'notepad' ); ?>">
+        <form action="<?php echo esc_url( home_url() ); ?>" class="search" role="search">
+            <input type="search" placeholder="<?php esc_attr_e( 'Search', 'notepad' ); ?>" name="s" aria-label="<?php esc_attr_e( 'Search', 'notepad' ); ?>">
         </form>
         <a class="mobile-rss" href="<?php echo esc_url( get_feed_link() ); ?>"><?php esc_html_e( 'RSS feed', 'notepad' ); ?> </a>
         <section class="intro">
@@ -37,7 +37,7 @@
     vertical-align: super;
     font-size: 15px;
     font-weight: bolder;" target="_blank" href="https://en.wikipedia.org/wiki/Einang_stone">(?)</a></section>
-<span style="z-index: 1000;position: relative;font-family: serif;font-size: 12px;color: #e1dbba;text-shadow: 0 0 8px #000;bottom: 0;margin: 20px 0 -22px 0;display: block;">SINCE 2006</span>
+<span class="desk-year" style="z-index: 1000;position: relative;font-family: serif;font-size: 12px;color: #e1dbba;text-shadow: 0 0 8px #000;bottom: 0;margin: 20px 0 -22px 0;display: block;"><?php esc_html_e( 'Since 2006', 'notepad' ); ?></span>
     </header>
     <div class="col-lg-9 col-md-8 col-sm-12 content">
         <ul class="tabs">
@@ -48,9 +48,10 @@
             foreach ( $items ?: array() as $item ) {
                 $current = is_singular() && (int) $item->object_id === get_queried_object_id();
                 printf(
-                    '<li%s><a href="%s">%s</a></li>',
+                    '<li%s><a href="%s"%s>%s</a></li>',
                     $current ? ' class="active"' : '',
                     esc_url( $item->url ),
+                    $current ? ' aria-current="page"' : '',
                     esc_html( $item->title )
                 );
             }
