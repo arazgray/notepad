@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T21:40:54+00:00\n"
-"Project-Id-Version: Notepad 2.0.0\n"
+"POT-Creation-Date: 2026-12-17T04:26:55+00:00\n"
+"Project-Id-Version: Notepad 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/notepad\n"
 "X-Domain: notepad\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:7
-msgid "A journal that looks like a spiral notebook on a wooden desk, down to its paper tabs and coffee cup."
+msgid "The original Notepad classic WordPress theme."
 msgstr ""
 
 #. Author of the theme
@@ -39,62 +39,133 @@ msgstr ""
 msgid "https://arazgray.com/"
 msgstr ""
 
-#: comments.php:12
-#: comments.php:14
-msgid "Comments"
+#: attachment.php:9
+#: index.php:8
+#: page.php:8
+#: single.php:8
+msgid "Edit"
 msgstr ""
 
-#: entry.php:11
-msgid "Untitled"
+#: attachment.php:12
+#: index.php:21
+#: page.php:16
+#: single.php:30
+msgid "404 — Page not found."
 msgstr ""
 
-#: entry.php:35
-msgid "Continue reading"
+#: attachment.php:13
+#: index.php:22
+#: page.php:17
+#: single.php:31
+msgid "The content you’re looking for is missing."
 msgstr ""
 
-#: footer.php:5
-#: sidebar.php:7
-msgid "RSS feed"
+#: comments.php:22
+msgid "Submit Comment"
 msgstr ""
 
-#: functions.php:24
-#: header.php:27
-msgid "Primary navigation"
+#: comments.php:28
+msgid "What do you think about this?"
 msgstr ""
 
-#: functions.php:25
-msgid "Legacy navigation"
+#: comments.php:34
+msgid "Your Name"
 msgstr ""
 
-#: functions.php:73
+#: comments.php:40
+msgid "Your Email"
+msgstr ""
+
+#: footer.php:16
+msgid "Minimal notes"
+msgstr ""
+
+#: footer.php:31
+msgid "Underground"
+msgstr ""
+
+#: footer.php:57
+msgid "Portrait"
+msgstr ""
+
+#: footer.php:62
+msgid "What do I write about?"
+msgstr ""
+
+#: footer.php:71
+msgid "Terms of use"
+msgstr ""
+
+#: footer.php:72
+msgid "Privacy"
+msgstr ""
+
+#: footer.php:73
+msgid "Links"
+msgstr ""
+
+#: functions.php:10
+msgid "Navigation Menu"
+msgstr ""
+
+#: functions.php:68
 #: sidebar.php:1
 msgid "Sidebar"
 msgstr ""
 
-#: header.php:10
-msgid "Skip to content"
-msgstr ""
-
-#: header.php:29
-msgid "Home"
-msgstr ""
-
-#: header.php:39
-msgid "RSS"
-msgstr ""
-
-#. translators: %s: The visitor's search term.
-#: index.php:14
+#: functions.php:103
 #, php-format
-msgid "Search results for: %s"
+msgid "%1$s years, %2$s posts, %3$s words"
 msgstr ""
 
-#: index.php:35
-msgid "Page not found"
+#: header.php:16
+msgid "Search"
 msgstr ""
 
-#: index.php:37
-msgid "Nothing found. Try searching for something else."
+#: header.php:18
+#: header.php:29
+#: sidebar.php:7
+msgid "RSS feed"
+msgstr ""
+
+#: header.php:26
+msgid "Photo gallery"
+msgstr ""
+
+#: header.php:28
+msgid "Contact us"
+msgstr ""
+
+#: header.php:44
+msgid "Blog"
+msgstr ""
+
+#: index.php:9
+#: page.php:9
+#: single.php:9
+msgid "Continue reading"
+msgstr ""
+
+#: index.php:14
+#: single.php:14
+msgid "Comments"
+msgstr ""
+
+#: index.php:14
+#: single.php:14
+msgid "One comment"
+msgstr ""
+
+#: index.php:18
+msgid "Newer posts"
+msgstr ""
+
+#: index.php:18
+msgid "Older posts"
+msgstr ""
+
+#: page.php:11
+msgid "Last updated:"
 msgstr ""
 
 #: sidebar.php:5

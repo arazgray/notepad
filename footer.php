@@ -1,81 +1,86 @@
 </article>
 <img src="<?php echo get_template_directory_uri(); ?>/assets/img/nazar-amulet.png" alt="Nazar Amulet" class="amulet">
 </div>
-<div class="minimals" style="background: url(https://arazgholami.com/wp-content/themes/notepad/assets/img/paper-light.png); box-shadow: 0 0 10px 1px black; border-radius: 5px; padding: 20px 40px 15px 0; color: #4d4d4d; z-index: 1; position: relative; margin: 60px -15px 0 0;">
-	<a class="title" style="margin-bottom: 10px" href="https://arazgholami.com/tag/underground/"><h2 style="display: inline-block; background: #7d4933; color: white; padding: 5px 50px 5px 10px; margin-bottom: 10px; margin-right: -30px; font-size: 22px;">مینیمال‌ها</h2></a>
-		<?php
-			$query = new WP_Query(array(
-			    'tag' => 'مینیمال',
-			    'posts_per_page' => -1,
-			));
-
-			if ($query->have_posts()) {
-			    echo '<ul>';
-			    while ($query->have_posts()) {
-			        $query->the_post();
-			        echo '<li><a href="' . get_permalink() . '">' . get_the_title() . '</a></li>';
-			    }
-			    echo '</ul>';
-			    wp_reset_postdata();
-			} else {
-			    echo 'No posts found with the tag: ' . esc_html($tag);
-			}
-		?>
+<?php
+$notes = new WP_Query( array(
+    'tag'                    => 'مینیمال',
+    'posts_per_page'         => 12,
+    'no_found_rows'          => true,
+    'ignore_sticky_posts'    => true,
+    'update_post_meta_cache' => false,
+    'update_post_term_cache' => false,
+) );
+?>
+<?php if ( $notes->have_posts() ) : ?>
+<div class="minimals" style="background: url(<?php echo esc_url( get_theme_file_uri( 'assets/img/paper-light.png' ) ); ?>); box-shadow: 0 0 10px 1px black; border-radius: 5px; padding: 20px 40px 15px 0; color: #4d4d4d; z-index: 1; position: relative; margin-top: 10px;">
+    <h2><?php esc_html_e( 'Minimal notes', 'notepad' ); ?></h2>
+    <ul>
+        <?php while ( $notes->have_posts() ) : $notes->the_post(); ?>
+            <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+        <?php endwhile; ?>
+    </ul>
 </div>
-<div class="underground" style="margin-top:10px">
-	<a class="title" href="https://arazgholami.com/tag/underground/"><h2>زیرزمین</h2></a>
-	<ul>
-		<li><a href="https://arazgholami.com/underground-job-suggestions-for-turkish-womens-in-1937/"><img src="https://arazgholami.com/wp-content/uploads/2020/08/underground-job-suggestions-for-turkish-womens-in-1937.jpg"></a></li>
-	</ul>
-</div>
+<?php wp_reset_postdata(); ?>
+<?php endif; ?>
+<?php
+$underground = get_term_by( 'slug', 'underground', 'post_tag' );
+if ( $underground ) :
+    $featured = get_posts( array( 'tag_id' => $underground->term_id, 'numberposts' => 1, 'has_password' => false ) );
+    ?>
+    <div class="underground" style="margin-top:10px">
+        <a class="title" href="<?php echo esc_url( get_tag_link( $underground ) ); ?>"><h2><?php esc_html_e( 'Underground', 'notepad' ); ?></h2></a>
+        <?php if ( $featured && has_post_thumbnail( $featured[0] ) ) : ?>
+            <ul><li><a href="<?php echo esc_url( get_permalink( $featured[0] ) ); ?>"><?php echo get_the_post_thumbnail( $featured[0], 'large' ); ?></a></li></ul>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
 </div>
 <aside class="col-lg-3 col-md-4 col-sm-12">
-	<div style="display: block;
+    <div style="display: block;
     text-align: center;
     margin: -25px 0 -5px 0;
     padding: 10px 0 15px 0;
-    background: url(https://arazgholami.com/wp-content/themes/notepad/assets/img/paper-dark.png);
+    background: url(<?php echo esc_url( get_theme_file_uri( 'assets/img/paper-dark.png' ) ); ?>);
     box-shadow: 0 0 10px 1px #000;
-	font-family: monospace;
+    font-family: monospace;
     border-radius: 10px 10px 0 0;">
-		<a target="_blank" href="https://en.arazgholami.com">English Blog <small style="color: gray; font-size: 10px;">(80% Translated)</small></a>
-	</div>
+        <a target="_blank" href="https://en.arazgholami.com">English Blog <small style="color: gray; font-size: 10px;">(80% Translated)</small></a>
+    </div>
     <div class="bio">
-		<img class="paperclip" src="<?php echo get_template_directory_uri(); ?>/assets/img/paperclip-cropped.png" alt="Paperclip">
-		<a href="/about"><img class="avatar" src="https://arazgholami.com/wp-content/uploads/2025/06/arazgholami.jpg" alt="Araz Gholami"></a>
-		<p style="padding-left:42px;"><a href="<?php bloginfo('home'); ?>/about">آراز غلامی</a> هستم. نرم‌افزار می‌سازم. طراحی می‌کنم. می‌خونم، می‌نویسم و ترجمه می‌کنم. سفر می‌کنم و کشف می‌کنم. <a href="https://arazgholami.com/now" target="_blank">در حال حاضر</a> در تبریز <a href="https://arazgholami.com/manifest/">زندگی</a> می‌کنم.</p></div>
+        <img class="paperclip" src="<?php echo get_template_directory_uri(); ?>/assets/img/paperclip-cropped.png" alt="Paperclip">
+        <?php
+        $portrait = (int) get_theme_mod( 'custom_logo' );
+        if ( $portrait ) :
+        ?>
+            <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php echo wp_get_attachment_image( $portrait, 'large', false, array( 'class' => 'avatar' ) ); ?></a>
+        <?php elseif ( is_file( get_theme_file_path( 'assets/img/avatar.jpg' ) ) ) : ?>
+            <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><img class="avatar" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/avatar.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Portrait', 'notepad' ); ?>"></a>
+        <?php endif; ?>
+        <p style="padding-left:42px;"><a href="<?php echo esc_url( home_url() ); ?>/about">آراز غلامی</a> هستم. نرم‌افزار می‌سازم. طراحی می‌کنم. می‌خونم، می‌نویسم و ترجمه می‌کنم. سفر می‌کنم و کشف می‌کنم. <a href="https://arazgholami.com/now" target="_blank">در حال حاضر</a> در تبریز <a href="https://arazgholami.com/manifest/">زندگی</a> می‌کنم.</p></div>
     <div class="sidebar">
-		<div class="item">
-			<h3>از چی می‌نویسم؟</h3>
-			<?php wp_tag_cloud( 'smallest=8&largest=23&number=50&orderby=count&order=DESC' ); ?>
-		</div>
+        <div class="item">
+            <h3><?php esc_html_e( 'What do I write about?', 'notepad' ); ?></h3>
+            <?php wp_tag_cloud( 'smallest=8&largest=23&number=50&orderby=count&order=DESC' ); ?>
+        </div>
         <?php dynamic_sidebar( 'sidebar' ); ?>
     </div>
-	<div class="sidebar copyright clearfix">
-		<strong><?php echo status(); ?></strong><br>
-		کپی‌رایت &copy; کریتیو کامنز ۲۰۰۶ ~ ۲۰۲۵
+    <div class="sidebar copyright clearfix">
+        <strong><?php echo esc_html( notepad_statistics() ); ?></strong><br>
+        کپی‌رایت &copy; کریتیو کامنز ۲۰۰۶ ~ ۲۰۲۵
 <ul class="legals">
-			<li><a href="https://arazgholami.com/terms-of-services/">شرایط استفاده</a></li>
-			<li><a href="https://arazgholami.com/privacy-policy/">حریم خصوصی</a></li>
-			<li><a href="https://arazgholami.com/links/">پیوندها</a></li>
-		</ul>
-	</div>
-	
+            <li><a href="<?php echo esc_url( home_url( '/terms-of-services/' ) ); ?>"><?php esc_html_e( 'Terms of use', 'notepad' ); ?></a></li>
+            <li><a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy', 'notepad' ); ?></a></li>
+            <li><a href="<?php echo esc_url( home_url( '/links/' ) ); ?>"><?php esc_html_e( 'Links', 'notepad' ); ?></a></li>
+        </ul>
+    </div>
+
 </aside>
 
 </div>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-152343649-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'UA-152343649-1');
-  
-  const statisticsEl = document.getElementById('statistics');
-statisticsEl && (statisticsEl.innerHTML = document.querySelector('.copyright strong').innerHTML);
-</script>
-<?php wp_footer() ?>
+
+
+
+<?php wp_footer(); ?>
 </body>
 </html>

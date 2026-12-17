@@ -1,102 +1,128 @@
 <?php
+defined( 'ABSPATH' ) || exit;
 
-function status($author = false) {
-    global $wpdb;
-$now = gmdate("Y-m-d H:i:s",time());
+function notepad_setup() {
+    load_theme_textdomain( 'notepad', get_template_directory() . '/languages' );
+    add_theme_support( 'title-tag' );
+    add_theme_support( 'automatic-feed-links' );
+    add_theme_support( 'post-thumbnails' );
+    add_theme_support( 'responsive-embeds' );
+    register_nav_menu( 'navigation', __( 'Navigation Menu', 'notepad' ) );
+    add_theme_support( 'custom-logo' );
+}
+add_action( 'after_setup_theme', 'notepad_setup' );
 
-    if ($author) $query = "SELECT post_content FROM $wpdb->posts WHERE post_author = '$author' AND post_status= 'publish' AND post_date < '$now'";
-        else $query = "SELECT post_content FROM $wpdb->posts WHERE post_status = 'publish' AND post_date < '$now'";
-
-$words = $wpdb->get_results($query);
-$oldcount=0;
-if ($words) {
-    foreach ($words as $word) {
-        $post = strip_tags($word->post_content);
-        $post = explode(' ', $post);
-        $count = count($post);
-        $totalcount = $count + $oldcount;
-        $oldcount = $totalcount;
+function notepad_assets() {
+    $version = wp_get_theme( get_template() )->get( 'Version' );
+    $uri = get_template_directory_uri() . '/';
+    $dependencies = array();
+    wp_enqueue_style( 'notepad-normalize', $uri . 'assets/css/vendor/normalize.css', $dependencies, $version );
+    $dependencies = array( 'notepad-normalize' );
+    wp_enqueue_style( 'notepad-bootstrap', $uri . 'assets/css/vendor/bootstrap.css', $dependencies, $version );
+    $dependencies = array( 'notepad-bootstrap' );
+    wp_enqueue_style( 'notepad', $uri . 'style.css', $dependencies, $version );
+    // Keep the springs on the left and the sidebar on the right in either language.
+    wp_add_inline_style( 'notepad', 'body>.container{direction:ltr}' );
+    if ( ! is_rtl() ) {
+        wp_add_inline_style( 'notepad', '.content,aside,aside .sidebar .item,header .search input,.leave-comment .textarea{direction:ltr;text-align:left}' );
     }
-} else {
-    $totalcount=0;
-}
 
-
-
-    function numToPersian($input){
-		
-	  $en = array(",", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9");
-      $ar=array("٫", "۰", "۱", "٢", "۳", "٤", "٥", "٦", "۷", "۸", "۹");
-      $pn=array("٫", "۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹");
-        //English to Persian
-        $output = str_replace($en,$pn, $input);
-        //Arabic to Persian
-        $output = str_replace($ar,$pn, $output);
-
-        return $output;
+    if ( is_child_theme() ) {
+        wp_enqueue_style( 'notepad-child', get_stylesheet_uri(), array( 'notepad' ), wp_get_theme()->get( 'Version' ) );
     }
-	
-	
-    function first_post_date($format = "Y") {
-         $ax_args = array(
-         'numberposts' => -1,
-         'post_status' => 'publish',
-         'order' => 'ASC'
-         );
-
-         $ax_get_all = get_posts($ax_args);
-         $ax_first_post = $ax_get_all[0];
-         $ax_first_post_date = $ax_first_post->post_date;
-         return date($format, strtotime($ax_first_post_date));
+    if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+        wp_enqueue_script( 'comment-reply' );
     }
-    //return numToPersian(number_format($totalcount)) . " کلمه از سال " . numToPersian(first_post_date()) . ".";
-	return '۱۹ سال، ' . numToPersian(wp_count_posts('post')->publish) . ' نوشته، ' . numToPersian(number_format($totalcount)) . ' کلمه';
+}
+add_action( 'wp_enqueue_scripts', 'notepad_assets' );
+
+function notepad_head() {
+    if ( ! has_site_icon() && is_file( get_theme_file_path( 'favicon.ico' ) ) ) {
+        printf( '<link rel="icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'favicon.ico' ) ) );
+    }
+    if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' )
+        || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' ) ) {
+        return;
+    }
+
+    $description = '';
+    if ( is_home() || is_front_page() ) {
+        $description = get_bloginfo( 'description' );
+    } elseif ( is_singular() ) {
+        $post = get_queried_object();
+        if ( $post instanceof WP_Post && 'publish' === $post->post_status && '' === $post->post_password ) {
+            $description = get_the_excerpt( $post );
+        }
+    } elseif ( is_category() || is_tag() ) {
+        $description = term_description();
+    }
+    $description = apply_filters( 'notepad_meta_description', wp_trim_words( strip_shortcodes( $description ), 28 ) );
+    if ( is_string( $description ) && '' !== trim( $description ) ) {
+        printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
+    }
+}
+add_action( 'wp_head', 'notepad_head', 5 );
+
+function notepad_widgets() {
+    register_sidebar( array(
+        'name'          => __( 'Sidebar', 'notepad' ),
+        'id'            => 'sidebar',
+        'before_widget' => '<div class="item">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h3>',
+        'after_title'   => '</h3>',
+    ) );
+}
+add_action( 'widgets_init', 'notepad_widgets' );
+
+
+function notepad_digits( $text ) {
+    return is_rtl() ? strtr( (string) $text, array(
+        '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴',
+        '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹',
+    ) ) : (string) $text;
 }
 
-
-
-
-
-
-
-add_action( 'widgets_init', 'sydeberz_register_sidebar' );
-function sydeberz_register_sidebar() {
-    register_sidebar(
-        array(
-            'name' => 'Sidebar',
-            'id' => 'sidebar',
-            'before_widget' => '<div class="item">',
-            'after_widget' => '</div>',
-            'before_title' => '<h3>',
-            'after_title' => '</h3>',
-        ));
+function notepad_statistics() {
+    $count = get_transient( 'notepad_word_count' );
+    if ( false === $count ) {
+        $count = 0;
+        $posts = get_posts( array(
+            'numberposts'            => -1,
+            'has_password'           => false,
+            'update_post_meta_cache' => false,
+            'update_post_term_cache' => false,
+        ) );
+        foreach ( $posts as $post ) {
+            $count += preg_match_all( '/[\p{L}\p{N}]+/u', wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) );
+        }
+        set_transient( 'notepad_word_count', $count, DAY_IN_SECONDS );
+    }
+    /* translators: 1: Years since the blog started, 2: Post count, 3: Word count. */
+    return sprintf(
+        __( '%1$s years, %2$s posts, %3$s words', 'notepad' ),
+        notepad_digits( (int) wp_date( 'Y' ) - 2006 ),
+        notepad_digits( number_format_i18n( wp_count_posts()->publish ) ),
+        notepad_digits( number_format_i18n( $count ) )
+    );
 }
 
-function neoMenu() {
-    register_nav_menu('navigation',__( 'Navigation Menu' ));
+function notepad_invalidate_statistics() {
+    delete_transient( 'notepad_word_count' );
 }
-add_action( 'init', 'neoMenu' );
+add_action( 'save_post_post', 'notepad_invalidate_statistics' );
+add_action( 'deleted_post', 'notepad_invalidate_statistics' );
 
-
-  //Comments Template
-  function format_comment($comment, $args, $depth) {
-
-      $GLOBALS['comment'] = $comment; ?>
-
-      <div class="commentitem" <?php comment_class(); ?> id="li-comment-<?php comment_ID() ?>">
-
-          <span class="author" dir="auto">
-              <?php printf(__('%s'), get_comment_author()) ?>:
-          </span>
-
-          <div dir="auto">
-              <?php comment_text(); ?>
-              <?php if ($comment->comment_approved == '0') : ?>
-                  <i style="font-size:0.8em;color:#888;">دیدگاه شما در انتظار تایید است. لطفا به‌دل نگیرید. این کنترل برای جلوگیری از ربات‌های اسپمر قرار داده شده. یک‌بار که کامنت‌تون تایید شد دفعه‌های بعدی بدون نیاز به تایید می‌توانید کامنت بگذارید.</i><br>
-              <?php endif; ?>
-              <!--  <?php comment_reply_link(array_merge( $args, array('depth' => $depth, 'max_depth' => $args['max_depth']))) ?> -->
-          </div>
-
-      </div>
-
-  <?php } ?>
+function notepad_comment( $comment, $args, $depth ) {
+    ?>
+    <div <?php comment_class( 'commentitem', $comment ); ?> id="comment-<?php comment_ID(); ?>">
+        <span class="author" dir="auto"><?php echo esc_html( get_comment_author( $comment ) ); ?>:</span>
+        <div dir="auto">
+            <?php comment_text( $comment ); ?>
+            <?php if ( '0' === $comment->comment_approved ) : ?>
+                <i><?php esc_html_e( 'Your comment is awaiting moderation', 'rebellion' ); ?></i>
+            <?php endif; ?>
+            <?php comment_reply_link( array_merge( $args, array( 'depth' => $depth, 'max_depth' => $args['max_depth'] ) ), $comment ); ?>
+        </div>
+    <?php
+}
